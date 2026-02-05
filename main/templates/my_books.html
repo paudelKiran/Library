@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Books - Library</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+    <link rel="stylesheet" href="{% static 'books.css' %}" />
+  </head>
+  <body>
+    <header>
+      <h1>library</h1>
+    </header>
+
+    <nav>
+      <a href="{% url 'index' %}">Home</a>
+      <a href="{% url 'books' %}">Books</a>
+      <a href="{% url 'my_books' %}">My Books</a>
+      <a href="{% url 'logout' %}">Logout</a>
+      <span class="user-info">Welcome, {{ user.username }}</span>
+    </nav>
+
+    <div class="container">
+      <h2>My Borrowed Books</h2>
+
+      {% if borrowed_books %}
+      <div class="books-grid">
+        {% for record in borrowed_books %}
+        <div class="book-card borrowed">
+          <h3>{{ record.book.title }}</h3>
+          <p class="author">by {{ record.book.author }}</p>
+          <p class="isbn">ISBN: {{ record.book.isbn }}</p>
+          {% if record.book.description %}
+          <p class="description">{{ record.book.description }}</p>
+          {% endif %}
+          <p class="borrow-date">
+            Borrowed: {{ record.borrow_date|date:"M d, Y" }}
+          </p>
+
+          <div class="book-actions">
+            <a href="{% url 'return_book' record.book.id %}" class="btn-return"
+              >Return Book</a
+            >
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="no-books">You haven't borrowed any books yet.</p>
+      <a href="{% url 'books' %}" class="btn-browse">Browse Books</a>
+      {% endif %}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - Library</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+    <link rel="stylesheet" href="{% static 'signup.css' %}" />
+  </head>
+  <body>
+    <header>
+      <h1>library</h1>
+    </header>
+
+    <div class="auth-container">
+      <h2>Sign Up</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input type="text" id="full_name" name="full_name" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <button type="submit" class="btn-submit">Sign Up</button>
+      </form>
+
+      <div class="auth-link">
+        Already have an account? <a href="{% url 'login' %}">Login here</a>
+      </div>
+      <div class="auth-link">
+        <a href="{% url 'index' %}">Back to Home</a>
+      </div>
+    </div>
+  </body>
+</html>
